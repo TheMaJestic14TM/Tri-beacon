@@ -82,7 +82,6 @@ private:
     bool paused_ = false;
     bool won_ = false;
     float spawnTimer_ = 0.0f;
-    float scoringPhaseTimeLeft_ = 0.0f;
     int scoringPhaseSpawned_ = 0;
     int scoringPhaseReturned_ = 0;
     bool bridgeWarningShown_ = false;
