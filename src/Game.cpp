@@ -83,7 +83,6 @@ void Game::Reset() {
     paused_ = false;
     running_ = true;
     won_ = false;
-    scoringPhaseTimeLeft_ = 0.0f;
     scoringPhaseSpawned_ = 0;
     scoringPhaseReturned_ = 0;
     bridgeWarningShown_ = false;
@@ -166,7 +165,6 @@ void Game::StartRun() {
     started_ = true;
     spawnMinions_ = true;
     scoringPhase_ = false;
-    scoringPhaseTimeLeft_ = 0.0f;
     scoringPhaseSpawned_ = 0;
     scoringPhaseReturned_ = 0;
     // Only the beacons still on the map count from setup
@@ -274,6 +272,7 @@ int Game::FindNextGreenWaypoint(CellPos from, const vector<CellPos>& visited) co
 // Follow the beacons, collect nearby cargo and head home
 void Game::UpdateMinion(Minion& minion, float deltaTime) {
     minion.cell = {static_cast<int>(minion.position.x), static_cast<int>(minion.position.y)};
+    const float speedScale = scoringPhase_ ? 2.0f : 1.0f;
 
     if (level_->At(minion.cell.x, minion.cell.y) == Tile::Hazard) {
         minion.alive = false;
@@ -306,7 +305,7 @@ void Game::UpdateMinion(Minion& minion, float deltaTime) {
         float moveX = padCenter.x - minion.position.x;
         float moveY = padCenter.y - minion.position.y;
         float distance = sqrt(moveX * moveX + moveY * moveY);
-        float moveDistance = 2.6f * deltaTime;
+        float moveDistance = 2.6f * speedScale * deltaTime;
 
         if (distance > moveDistance) {
             minion.position.x += moveX / distance * moveDistance;
@@ -363,12 +362,11 @@ void Game::UpdateMinion(Minion& minion, float deltaTime) {
     if (minion.stationTarget < 0 && !minion.hasGreenWaypoint &&
         target == level_->Start() && minion.cell == level_->Start() &&
         IsAtCellCenter(minion.position, level_->Start())) {
-        if (VisitedEveryStation(minion) && !scoringPhase_) {
+        if (!scoringPhase_) {
             scoringPhase_ = true;
             spawnMinions_ = false;
-            scoringPhaseTimeLeft_ = FinalScoringSeconds;
             scoringPhaseSpawned_ = stats_.spawned - stats_.returnedHome - stats_.lost;
-            SetNotice("Full delivery · 5 seconds left");
+            SetNotice("First pawn home · the rest sped up");
         }
 
         if (scoringPhase_) {
@@ -390,7 +388,7 @@ void Game::UpdateMinion(Minion& minion, float deltaTime) {
             float moveX = center.x - minion.position.x;
             float moveY = center.y - minion.position.y;
             float distance = sqrt(moveX * moveX + moveY * moveY);
-            float moveDistance = 2.6f * deltaTime;
+            float moveDistance = 2.6f * speedScale * deltaTime;
 
             if (distance <= moveDistance) {
                 minion.position = center;
@@ -408,6 +406,7 @@ void Game::UpdateMinion(Minion& minion, float deltaTime) {
     if (level_->At(nextCell.x, nextCell.y) == Tile::Water) {
         speed = 1.7f;
     }
+    speed *= speedScale;
 
     Vector2 targetPosition = {nextCell.x + 0.5f, nextCell.y + 0.5f};
     float moveX = targetPosition.x - minion.position.x;
@@ -475,10 +474,6 @@ void Game::Update(float deltaTime) {
         UpdateSpawner(deltaTime);
     }
 
-    if (scoringPhase_) {
-        scoringPhaseTimeLeft_ -= deltaTime;
-    }
-
     notice_.timeLeft = max(0.0f, notice_.timeLeft - deltaTime);
     stats_.elapsedTime += deltaTime;
 
@@ -493,20 +488,7 @@ void Game::Update(float deltaTime) {
         }
     }
     
-    if (scoringPhase_ && scoringPhaseTimeLeft_ <= 0.0f) {
-        for (Minion& minion : minions_) {
-            if (minion.alive) {
-                minion.alive = false;
-                minion.loadsCarried = 0;
-                stats_.lost++;
-            }
-        }
-        minions_.clear();
-        FinishRun();
-        return;
-    }
-
-    if (minions_.empty() && !spawnMinions_ && !scoringPhase_) {
+    if (scoringPhase_ && minions_.empty()) {
         FinishRun();
     }
     
