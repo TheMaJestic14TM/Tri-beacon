@@ -32,7 +32,6 @@ public:
     bool HasStarted() const { return started_; }
     bool IsRunning() const { return running_; }
     bool HasWon() const { return won_; }
-    bool IsInScoringPhase() const { return scoringPhase_; }
 
     bool IsInMainMenu() const { return menuOpen_; }
     int SelectedLevelIndex() const { return currentLevelIndex_; }
@@ -82,7 +81,6 @@ private:
     bool paused_ = false;
     bool won_ = false;
     float spawnTimer_ = 0.0f;
-    float scoringPhaseTimeLeft_ = 0.0f;
     int scoringPhaseSpawned_ = 0;
     int scoringPhaseReturned_ = 0;
     bool bridgeWarningShown_ = false;
