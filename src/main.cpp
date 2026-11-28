@@ -29,7 +29,7 @@ int main() {
     menuMusic.looping = true;
     gameplayMusic.looping = true;
     SetMusicVolume(menuMusic, 1.0f / 6.0f);
-    SetMusicVolume(gameplayMusic, 1.0f / 8.0f);
+    SetMusicVolume(gameplayMusic, 1.0f / 14.0f);
 
     tri::Game game;
     bool menuMusicActive = game.IsInMainMenu();
