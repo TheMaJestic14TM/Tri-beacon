@@ -33,7 +33,7 @@ public:
     bool IsRunning() const { return running_; }
     bool HasWon() const { return won_; }
     bool IsInScoringPhase() const { return scoringPhase_; }
-    float ScoringPhaseTimeLeft() const { return scoringPhaseTimeLeft_; }
+
     bool IsInMainMenu() const { return menuOpen_; }
     int SelectedLevelIndex() const { return currentLevelIndex_; }
     int LevelCount() const { return static_cast<int>(levelCatalog_.size()); }
