@@ -15,6 +15,7 @@ public:
     void Update(float deltaTime);
     void HandleInput();
     void StartRun();
+    void EndRun();
     void GiveUp();
 
     // Read-only data used by the renderer

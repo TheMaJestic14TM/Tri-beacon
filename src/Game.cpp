@@ -243,17 +243,29 @@ void Game::StartRun() {
     }
     SetNotice("Run started");
 }
+    
+// Players can stop the minions from spawning instead of resetting the run.
+void Game::EndRun()
+{
+    if (!running_ || !started_) {
+        return;
+    }
+    
+    spawnMinions_ = false;
+    started_ = false;
+    minions_.clear();
+}
 
 // The player can give up at any time during a run
 void Game::GiveUp() {
     if (!running_ || !started_) {
         return;
     }
-
+    
     running_ = false;
     SetNotice("Run ended · Press R to try again");
 }
-
+    
 // ==================== CARGO STATIONS ====================
 // Minions only notice a station when they enter its 5x5 area
 int Game::FindStationInRange(const Minion& minion) const {
