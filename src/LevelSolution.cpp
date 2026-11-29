@@ -94,6 +94,7 @@ bool LevelSolution::LoadSolution(int iLevelID, int iSolutionID)
     try
     {
         string FileTarget = "LevelSolution/LevelSolution_" + to_string(iLevelID) + "_" + to_string(iSolutionID) + ".json";
+        if (!IsPathFile(FileTarget.c_str())){ return false; }
         string SolutionPlainText = LoadFileText(FileTarget.c_str());
         nlohmann::json Solution = nlohmann::json::parse(SolutionPlainText);
         SetLevelID(Solution["Level"]);
