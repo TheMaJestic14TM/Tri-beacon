@@ -15,11 +15,21 @@ LevelSolution::LevelSolution()
     SolutionID = 0;
 }
 
-bool LevelSolution::ValidateSolution(std::unique_ptr<Level> level_)
+void LevelSolution::SetBeacons(const std::vector<Beacon>& beacons)
+{
+    for (const Beacon& beacon : beacons) {
+        sBeacon nbeacon;
+        nbeacon.type = beacon.type;
+        nbeacon.cell = beacon.cell;
+        Beacons.push_back(nbeacon);
+    }
+}
+
+bool LevelSolution::ValidateSolution(Level* level_)
 {
     for (int i = 0; i < Beacons.size(); ++i)
     {
-        Beacon iBeacon = Beacons[i];
+        sBeacon iBeacon = Beacons[i];
         CellPos cell = iBeacon.cell;
         if (!level_ || !level_->IsPathable(cell.x, cell.y)) {
             return false;
@@ -27,19 +37,23 @@ bool LevelSolution::ValidateSolution(std::unique_ptr<Level> level_)
         if (level_->At(cell.x, cell.y) == Tile::Hazard) {
             return false;
         }
+        
+        if (iBeacon.type < 0 || iBeacon.type > 2) {
+            return false;
+        }
 
-        for (const Beacon& beacon : Beacons) {
-            if (beacon.cell == cell && beacon.type == iBeacon.type) {
+        for (int j = i+1; j < Beacons.size(); ++j) {
+            sBeacon jBeacon = Beacons[j];
+            if (jBeacon.cell == iBeacon.cell && jBeacon.type == iBeacon.type) {
                 return false;
             }
-            if (beacon.type < 0 || beacon.type > 2) {
-                return false;
-            }
+
         }
     }
     return true;
 }
 
+// Save solution to JSON, dumps it into a file
 bool LevelSolution::SaveSolution()
 {
     try
@@ -47,16 +61,19 @@ bool LevelSolution::SaveSolution()
         nlohmann::json Solution;
         Solution["Level"] = LevelID;
         Solution["Solution"] = SolutionID;
-        Solution["Beacons"];
-        for (const Beacon& beacon : Beacons) 
+        Solution["Beacons"] = {};
+        for (const sBeacon& beacon : Beacons) 
         {
             nlohmann::json Beacon;
             Beacon["Type"] = beacon.type;
-            Beacon["Cell"] = {beacon.cell.x, beacon.cell.y};
-            Solution["Beacon"].push_back(Beacon);
+            Beacon["CellX"] = beacon.cell.x;
+            Beacon["CellY"] = beacon.cell.y;
+            Solution["Beacons"].push_back(Beacon);
+            printf(Beacon.dump().c_str());
         }
         string j = Solution.dump() + '\0';
-        string fileTarget = "LevelSolution/LevelSolution" + to_string(LevelID) + to_string(SolutionID) + ".txt";
+        printf(j.c_str());
+        string fileTarget = "LevelSolution/LevelSolution_" + to_string(LevelID) + "_" + to_string(SolutionID) + ".json";
         bool success = SaveFileText(fileTarget.c_str(), j.data());
         if (!success)
         {
@@ -72,16 +89,26 @@ bool LevelSolution::SaveSolution()
     return true;
 }
 // TODO: Add button to save and load solutions when youve entered a level
-bool LevelSolution::LoadSolution(int iLevelID, int iBeaconID)
+bool LevelSolution::LoadSolution(int iLevelID, int iSolutionID)
 {
     try
-    { 
-        nlohmann::json Solution;
-        string SolutionPlainText;
-        string FileTarget = "LevelSolution/LevelSolution" + to_string(LevelID) + to_string(SolutionID) + ".txt";
-        SolutionPlainText = LoadFileText(FileTarget.c_str());
-        SolutionPlainText.erase(SolutionPlainText.size()-2);
-        Solution = nlohmann::json::parse(SolutionPlainText);
+    {
+        string FileTarget = "LevelSolution/LevelSolution_" + to_string(iLevelID) + "_" + to_string(iSolutionID) + ".json";
+        string SolutionPlainText = LoadFileText(FileTarget.c_str());
+        //SolutionPlainText.erase(SolutionPlainText.size()-2);
+        nlohmann::json Solution = nlohmann::json::parse(SolutionPlainText);
+        SetLevelID(Solution["Level"]);
+        SetSolutionID(Solution["Solution"]);
+        vector<sBeacon> nBeacons;
+        for (int i = 0; i < Solution["Beacons"].size(); ++i)
+        {
+            sBeacon beacon;
+            beacon.type = Solution["Beacons"][i]["Type"];
+            beacon.cell = {Solution["Beacons"][i]["CellX"], Solution["Beacons"][i]["CellY"]};
+            nBeacons.push_back(beacon);
+        }
+        Beacons = nBeacons;
+        //UnloadFileText(SolutionPlainText.data());
     }
     catch (const char* msg)
     {

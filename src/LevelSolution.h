@@ -3,26 +3,29 @@
 #include "Level.h"
 
 namespace tri {
+struct sBeacon // Beacon blueprint, used for storing beacon data in files
+{
+    CellPos cell; 
+    int type;
+};
 class LevelSolution
 {
 public:
     LevelSolution();
 
-    std::vector<tri::Beacon> GetBeacons() const { return Beacons; }
+    std::vector<sBeacon> GetBeacons() const { return Beacons; }
+    void SetBeacons(const std::vector<Beacon>& beacons);
     
-    bool ValidateSolution(std::unique_ptr<tri::Level> level_);
+    void SetLevelID(int nLevelID) { LevelID = nLevelID; }
+    void SetSolutionID(int nSolutionID) { SolutionID = nSolutionID; }
+    bool ValidateSolution(Level* level_);
     bool SaveSolution();
-    bool LoadSolution(int iLevelID, int iBeaconID);
+    bool LoadSolution(int iLevelID, int iSolutionID);
+    void DeleteSolution();
 private:
-    // Level int;
-    // Solution int;
-    // Beacons [
-    //      Position CellPos
-    //      Type int
-    // ]
     
     int LevelID;
     int SolutionID;
-    std::vector<Beacon> Beacons;
+    std::vector<sBeacon> Beacons;
 };
 }

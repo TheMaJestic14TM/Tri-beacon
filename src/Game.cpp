@@ -220,6 +220,28 @@ void Game::UpdateSpawner(float deltaTime) {
     }
 }
 
+void Game::LoadLevelSolution()
+{
+    bool success_ = currentSolution_.LoadSolution(currentLevelIndex_, 0);
+    if (success_ && currentSolution_.ValidateSolution(level_.get())) {
+        beacons_.clear(); // clear beacons, only if loading the game works
+        for (sBeacon& beacon :  currentSolution_.GetBeacons()) {
+            selectedBeaconType_ = beacon.type;
+            PlaceBeacon(beacon.cell);
+        }
+    } else {
+        printf("Solution not valid");
+    }
+}
+
+void Game::SaveLevelSolution()
+{
+    currentSolution_.SetLevelID(currentLevelIndex_);
+    currentSolution_.SetBeacons(Beacons());
+    currentSolution_.SaveSolution();
+    printf("Solution saved");
+}
+
 
 // ==================== RUN CONTROLS ====================
 void Game::StartRun() {
@@ -655,6 +677,10 @@ void Game::HandlePanelClick(Vector2 mouse) {
         GiveUp();
     } else if (IsInsideRectangle(mouse, ControlButtonX, MainMenuButtonY, ControlButtonWidth, ControlButtonHeight)) {
         ReturnToMenu();
+    } else if (IsInsideRectangle(mouse, ControlButtonX, SaveSolutionButtonY, ControlButtonWidth, ControlButtonHeight)) {
+        SaveLevelSolution();
+    } else if (IsInsideRectangle(mouse, ControlButtonX, LoadSolutionButtonY, ControlButtonWidth, ControlButtonHeight)) {
+        LoadLevelSolution();
     }
 }
 

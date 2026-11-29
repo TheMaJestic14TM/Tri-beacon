@@ -15,6 +15,7 @@ const Color Muted = {137, 153, 174, 255};
 const Color Green = {105, 225, 162, 255};
 const Color Blue = {75, 173, 255, 255};
 const Color Red = {255, 100, 103, 255};
+const Color Orange = {255, 165, 0, 255};
 
 // ==================== DRAWING HELPERS ====================
 // Find the center of a map cell in screen space
@@ -378,6 +379,8 @@ void DrawControlPanel(const Game& game) {
     DrawButton(StartButtonY, "START RUN  (ENTER)", game.CanStart(), Green);
     DrawButton(GiveUpButtonY, "GIVE UP", game.HasStarted() && game.IsRunning(), Red);
     DrawButton(MainMenuButtonY, "MAIN MENU  (M / ESC)", true, Blue);
+    DrawButton(SaveSolutionButtonY, "SAVE SOLUTION", true, Orange);
+    DrawButton(LoadSolutionButtonY, "LOAD SOLUTION", true, Orange);
 
     if (!game.HasStarted() && game.BeaconCount(GreenBeaconType) == 0) {
         DrawText("Place a green beacon to start", x + 14, StartButtonY - 22, 11, Red);

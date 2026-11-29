@@ -64,6 +64,8 @@ private:
     void HandlePanelClick(Vector2 mouse);
     void SpawnMinion();
     void UpdateSpawner(float deltaTime);
+    void LoadLevelSolution();
+    void SaveLevelSolution();
 
     // Current map and things placed or moving on it
     std::vector<LevelDefinition> levelCatalog_;
