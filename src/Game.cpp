@@ -694,6 +694,11 @@ void Game::HandleInput() {
         Reset();
         return;
     }
+    
+    if (IsKeyPressed(KEY_E)) {
+        EndRun();
+        return;
+    }
 
     if (IsKeyPressed(KEY_ONE)) selectedBeaconType_ = GreenBeaconType;
     if (IsKeyPressed(KEY_TWO)) selectedBeaconType_ = BlueBeaconType;
