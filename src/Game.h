@@ -3,6 +3,7 @@
 #include "GameTypes.h"
 #include "Level.h"
 #include <memory>
+#include "LevelSolution.h"
 
 namespace tri {
 // Owns the current run and connects the map, minions and input
@@ -15,6 +16,7 @@ public:
     void Update(float deltaTime);
     void HandleInput();
     void StartRun();
+    void EndRun();
     void GiveUp();
 
     // Read-only data used by the renderer
@@ -61,6 +63,8 @@ private:
     void HandlePanelClick(Vector2 mouse);
     void SpawnMinion();
     void UpdateSpawner(float deltaTime);
+    void LoadLevelSolution();
+    void SaveLevelSolution();
 
     // Current map and things placed or moving on it
     std::vector<LevelDefinition> levelCatalog_;
@@ -69,6 +73,8 @@ private:
     std::unique_ptr<Level> level_;
     std::vector<Minion> minions_;
     std::vector<Beacon> beacons_;
+    std::vector<LevelSolution> solutions_;
+    LevelSolution currentSolution_;
     GameStats stats_{};
     Notice notice_{};
     int selectedBeaconType_ = GreenBeaconType;

@@ -219,6 +219,28 @@ void Game::UpdateSpawner(float deltaTime) {
     }
 }
 
+void Game::LoadLevelSolution()
+{
+    bool success_ = currentSolution_.LoadSolution(currentLevelIndex_, 0);
+    if (success_ && currentSolution_.ValidateSolution(level_.get())) {
+        beacons_.clear(); // clear beacons, only if loading the game works
+        for (sBeacon& beacon :  currentSolution_.GetBeacons()) {
+            selectedBeaconType_ = beacon.type;
+            PlaceBeacon(beacon.cell);
+        }
+    } else {
+        printf("Solution not valid");
+    }
+}
+
+void Game::SaveLevelSolution()
+{
+    currentSolution_.SetLevelID(currentLevelIndex_);
+    currentSolution_.SetBeacons(Beacons());
+    currentSolution_.SaveSolution();
+    printf("Solution saved");
+}
+
 
 // ==================== RUN CONTROLS ====================
 void Game::StartRun() {
@@ -241,17 +263,29 @@ void Game::StartRun() {
     }
     SetNotice("Run started");
 }
+    
+// Players can stop the minions from spawning instead of resetting the run.
+void Game::EndRun()
+{
+    if (!running_ || !started_) {
+        return;
+    }
+    
+    spawnMinions_ = false;
+    started_ = false;
+    minions_.clear();
+}
 
 // The player can give up at any time during a run
 void Game::GiveUp() {
     if (!running_ || !started_) {
         return;
     }
-
+    
     running_ = false;
     SetNotice("Run ended · Press R to try again");
 }
-
+    
 // ==================== CARGO STATIONS ====================
 // Minions only notice a station when they enter its 5x5 area
 int Game::FindStationInRange(const Minion& minion) const {
@@ -625,6 +659,10 @@ void Game::HandlePanelClick(Vector2 mouse) {
         GiveUp();
     } else if (IsInsideRectangle(mouse, ControlButtonX, MainMenuButtonY, ControlButtonWidth, ControlButtonHeight)) {
         ReturnToMenu();
+    } else if (IsInsideRectangle(mouse, ControlButtonX, SaveSolutionButtonY, ControlButtonWidth, ControlButtonHeight)) {
+        SaveLevelSolution();
+    } else if (IsInsideRectangle(mouse, ControlButtonX, LoadSolutionButtonY, ControlButtonWidth, ControlButtonHeight)) {
+        LoadLevelSolution();
     }
 }
 
@@ -662,6 +700,11 @@ void Game::HandleInput() {
 
     if (IsKeyPressed(KEY_R)) {
         Reset();
+        return;
+    }
+    
+    if (IsKeyPressed(KEY_E)) {
+        EndRun();
         return;
     }
 
