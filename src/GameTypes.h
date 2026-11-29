@@ -8,7 +8,6 @@
 #include <vector>
 
 namespace tri {
-/** @brief Shared settings and data types used by the game */
 // ==================== GAME SETTINGS ====================
 // Grid size, beacon IDs and screen layout are shared across the game
 /** @brief Number of map cells across */
@@ -17,17 +16,11 @@ constexpr int GridWidth = 32;
 constexpr int GridHeight = 22;
 /** @brief Pixel size of one map cell in the game view */
 constexpr int CellSize = 32;
-/** @brief Left edge of the game board */
 constexpr int BoardLeft = 32;
-/** @brief Top edge of the game board */
 constexpr int BoardTop = 72;
-/** @brief Width of the side panel */
 constexpr int SidePanelWidth = 280;
-/** @brief Width of the virtual game view */
 constexpr int WindowWidth = GridWidth * CellSize + BoardLeft * 2 + SidePanelWidth;
-/** @brief Height reserved for the keyboard hints */
 constexpr int FooterHeight = 52;
-/** @brief Height of the virtual game view */
 constexpr int WindowHeight = GridHeight * CellSize + BoardTop + FooterHeight;
 /** @brief Radius of the 5 by 5 cargo pickup area */
 constexpr int CargoAreaRadius = 2;
@@ -65,14 +58,12 @@ constexpr int MenuLeftArrowX = MenuCardX + 90;
 constexpr int MenuRightArrowX = MenuCardX + MenuCardWidth - 130;
 constexpr int MenuBestScoreY = MenuCardY + 365;
 
-/** @brief Get the scale that fits the game view inside the current window */
 inline float GameViewScale() {
     float widthScale = static_cast<float>(GetScreenWidth()) / WindowWidth;
     float heightScale = static_cast<float>(GetScreenHeight()) / WindowHeight;
     return widthScale < heightScale ? widthScale : heightScale;
 }
 
-/** @brief Get the offset used to center the game view */
 inline Vector2 GameViewOffset() {
     float scale = GameViewScale();
     Vector2 offset;
@@ -81,11 +72,6 @@ inline Vector2 GameViewOffset() {
     return offset;
 }
 
-/**
- * @brief Convert a mouse position into game view coordinates
- * @param position Position in window coordinates
- * @return Position in game view coordinates
- */
 inline Vector2 ScreenToGamePosition(Vector2 position) {
     float scale = GameViewScale();
     Vector2 offset = GameViewOffset();
@@ -103,12 +89,10 @@ struct CellPos {
     /** @brief Vertical map cell */
     int y = 0;
 
-    /** @brief Check whether two map cells match */
     bool operator==(const CellPos& other) const {
         return x == other.x && y == other.y;
     }
 
-    /** @brief Check whether two map cells differ */
     bool operator!=(const CellPos& other) const {
         return !(*this == other);
     }

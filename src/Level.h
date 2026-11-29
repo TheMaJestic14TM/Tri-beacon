@@ -75,21 +75,13 @@ public:
     CellPos PortalExit(CellPos cell) const;
 
 private:
-    /** @brief Original level data used to reset the map */
     LevelDefinition definition_;
-    /** @brief Terrain grid after any level events */
     Grid tiles_{};
-    /** @brief Cargo station positions found in the map */
     std::vector<CellPos> cargoStations_;
-    /** @brief Bridge positions found in the map */
     std::vector<CellPos> bridgeCells_;
-    /** @brief Entrance and exit pairs for one-way portals */
     std::vector<PortalLink> portalLinks_;
-    /** @brief Time passed since the level event started */
     float eventTime_ = 0.0f;
-    /** @brief Time left for the bridge collapse effect */
     float bridgeCollapseEffectTime_ = 0.0f;
-    /** @brief True after the bridge has collapsed */
     bool bridgeCollapsed_ = false;
 };
 }

@@ -18,7 +18,6 @@ public:
      * @param to Target cell
      * @param beacons Beacons that change nearby movement costs
      * @return Ordered route cells, or an empty list when no route exists
-     * @note The minion can only move through four-way connected cells.
      */
     static std::vector<CellPos> FindPath(
         const Level& level,
