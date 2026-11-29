@@ -28,8 +28,9 @@ public:
     void HandleInput();
     /** @brief Start the current level run */
     void StartRun();
-    /** @brief End the current run without winning */
+    /** @brief Ends the run without clearing the beacons, less extensive than GiveUp() */
     void EndRun();
+    /** @brief End the current run without winning */
     void GiveUp();
 
     /** @brief Get the current level, or null when none is loaded */
