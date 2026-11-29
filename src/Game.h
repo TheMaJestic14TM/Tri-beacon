@@ -3,6 +3,7 @@
 #include "GameTypes.h"
 #include "Level.h"
 #include <memory>
+#include "LevelSolution.h"
 
 namespace tri {
 /**
@@ -28,6 +29,7 @@ public:
     /** @brief Start the current level run */
     void StartRun();
     /** @brief End the current run without winning */
+    void EndRun();
     void GiveUp();
 
     /** @brief Get the current level, or null when none is loaded */
@@ -98,6 +100,8 @@ private:
     void HandlePanelClick(Vector2 mouse);
     void SpawnMinion();
     void UpdateSpawner(float deltaTime);
+    void LoadLevelSolution();
+    void SaveLevelSolution();
 
     std::vector<LevelDefinition> levelCatalog_;
     int currentLevelIndex_ = 0;
@@ -105,6 +109,8 @@ private:
     std::unique_ptr<Level> level_;
     std::vector<Minion> minions_;
     std::vector<Beacon> beacons_;
+    std::vector<LevelSolution> solutions_;
+    LevelSolution currentSolution_;
     GameStats stats_{};
     Notice notice_{};
     int selectedBeaconType_ = GreenBeaconType;
@@ -117,7 +123,6 @@ private:
     bool paused_ = false;
     bool won_ = false;
     float spawnTimer_ = 0.0f;
-    float scoringPhaseTimeLeft_ = 0.0f;
     int scoringPhaseSpawned_ = 0;
     int scoringPhaseReturned_ = 0;
     bool bridgeWarningShown_ = false;

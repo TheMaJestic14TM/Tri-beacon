@@ -1,5 +1,4 @@
 #include "Renderer.h"
-#include <cmath>
 #include <string>
 
 namespace tri {
@@ -15,6 +14,7 @@ const Color Muted = {137, 153, 174, 255};
 const Color Green = {105, 225, 162, 255};
 const Color Blue = {75, 173, 255, 255};
 const Color Red = {255, 100, 103, 255};
+const Color Orange = {255, 165, 0, 255};
 
 // ==================== DRAWING HELPERS ====================
 // Find the center of a map cell in screen space
@@ -134,12 +134,6 @@ void DrawHeader(const Game& game) {
     int seconds = static_cast<int>(stats.elapsedTime) % 60;
     DrawText("TIME", 705, 17, 11, Muted);
     DrawText(TextFormat("%02d:%02d", minutes, seconds), 705, 36, 19, Text);
-
-    if (game.IsInScoringPhase() && !game.HasWon()) {
-        DrawText("FINAL", 810, 17, 11, Muted);
-        DrawText(TextFormat("%d", static_cast<int>(ceil(game.ScoringPhaseTimeLeft()))),
-            810, 36, 19, Color{255, 214, 106, 255});
-    }
 
     if (game.HasWon()) {
         DrawText("RATE", 810, 17, 11, Muted);
@@ -378,6 +372,8 @@ void DrawControlPanel(const Game& game) {
     DrawButton(StartButtonY, "START RUN  (ENTER)", game.CanStart(), Green);
     DrawButton(GiveUpButtonY, "GIVE UP", game.HasStarted() && game.IsRunning(), Red);
     DrawButton(MainMenuButtonY, "MAIN MENU  (M / ESC)", true, Blue);
+    DrawButton(SaveSolutionButtonY, "SAVE SOLUTION", true, Orange);
+    DrawButton(LoadSolutionButtonY, "LOAD SOLUTION", true, Orange);
 
     if (!game.HasStarted() && game.BeaconCount(GreenBeaconType) == 0) {
         DrawText("Place a green beacon to start", x + 14, StartButtonY - 22, 11, Red);

@@ -191,6 +191,7 @@ copy /Y "$(ProjectDir)lib\libstdc++-6.dll" "$(OutDir)" &gt;nul</Command>
     <None Include="Doxyfile" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\LevelSolution.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\Game.cpp" />
     <ClCompile Include="src\Level.cpp" />
@@ -199,6 +200,7 @@ copy /Y "$(ProjectDir)lib\libstdc++-6.dll" "$(OutDir)" &gt;nul</Command>
     <ClInclude Include="src\Game.h" />
     <ClInclude Include="src\GameTypes.h" />
     <ClInclude Include="src\Level.h" />
+    <ClInclude Include="src\LevelSolution.h" />
     <ClInclude Include="src\Pathfinder.h" />
     <ClInclude Include="src\Renderer.h" />
     <ClInclude Include="src\third_party\nlohmann\json.hpp" />
