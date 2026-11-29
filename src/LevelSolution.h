@@ -21,7 +21,6 @@ public:
     bool ValidateSolution(Level* level_);
     bool SaveSolution();
     bool LoadSolution(int iLevelID, int iSolutionID);
-    void DeleteSolution();
 private:
     
     int LevelID;
