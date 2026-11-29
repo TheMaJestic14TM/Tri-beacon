@@ -66,8 +66,6 @@ public:
     bool HasWon() const { return won_; }
     /** @brief Check whether the final scoring period is active */
     bool IsInScoringPhase() const { return scoringPhase_; }
-    /** @brief Get the time left in the final scoring period */
-    float ScoringPhaseTimeLeft() const { return scoringPhaseTimeLeft_; }
     /** @brief Check whether the main menu is open */
     bool IsInMainMenu() const { return menuOpen_; }
     /** @brief Get the selected level's index */
